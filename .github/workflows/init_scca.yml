@@ -1,0 +1,32 @@
+name: SCCA Workspace Setup
+
+on: [push]
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create SCCA Folders and Files
+        run: |
+          mkdir -p .github/workflows
+          mkdir -p SCCA_APP/lib
+          mkdir -p SCCA_SERVER
+          
+          # Root Setup File
+          echo "# SCCA Full Hybrid Workspace" > README.md
+          
+          # Server File
+          echo "const io = require('socket.io')(3000); console.log('SCCA Server Ready');" > SCCA_SERVER/server.js
+          
+          # App File
+          echo "// SCCA Main Gate" > SCCA_APP/lib/main.dart
+
+      - name: Commit Created Files
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -m "Auto-generated SCCA Workspace Folders" || exit 0
+          git push
